@@ -20,7 +20,7 @@
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <javalin.version>7.2.4</javalin.version>
+    <javalin.version>7.3.0</javalin.version>
     <!-- Note: using 1.x (not 3.0.1 as originally planned) because the 3.x artifact does not exist on Maven Central -->
     <pdfcompare.version>1.2.13</pdfcompare.version>
   </properties>
@@ -75,7 +75,7 @@
     <dependency>
       <groupId>ch.qos.logback</groupId>
       <artifactId>logback-classic</artifactId>
-      <version>1.6.6</version>
+      <version>1.6.8</version>
     </dependency>
     <dependency>
       <groupId>net.logstash.logback</groupId>
