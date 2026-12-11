@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.1](https://github.com/Fishkob/visual-regression/compare/vrt-client-v5.0.0...vrt-client-v6.0.1) (2026-12-11)
+
+
+### Miscellaneous Chores
+
+* **release:** prepare 6.0.1 ([52b9539](https://github.com/Fishkob/visual-regression/commit/52b953930b03ded82be2a3e87a46143d8725d8ec))
+
 ## [5.0.0](https://github.com/Fishkob/visual-regression/compare/vrt-client-v4.0.0...vrt-client-v5.0.0) (2026-11-24)
 
 
