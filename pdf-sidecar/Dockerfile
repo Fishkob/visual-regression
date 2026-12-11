@@ -1,4 +1,4 @@
-FROM eclipse-temurin:25-jre-alpine@sha256:e1898fd6a11fc965a994d8ace186fd3585aeb636cf8f05f47a723fcfee0b0918 AS agent
+FROM eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89 AS agent
 # A GitHub release asset is replaceable, and this jar is `-javaagent:`-loaded
 # into every sidecar: the digest is what ties the build to the artifact that was
 # reviewed. Update it together with the version.
@@ -27,7 +27,7 @@ RUN mvn dependency:go-offline -q
 COPY src/ src/
 RUN mvn package -q -DskipTests
 
-FROM eclipse-temurin:25-jre-alpine@sha256:e1898fd6a11fc965a994d8ace186fd3585aeb636cf8f05f47a723fcfee0b0918
+FROM eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
 RUN apk upgrade --no-cache
 # The shade plugin keeps the pre-shade jar as target/original-*.jar, so a bare
 # *.jar glob matches two files and fails the COPY on a cold build.
