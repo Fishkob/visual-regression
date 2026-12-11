@@ -20,7 +20,7 @@ RUN set -eux; \
 
 # A bare `3-` is a floating major: the Maven that builds the shipped jar would
 # change without a diff.
-FROM maven:3-eclipse-temurin-27-alpine@sha256:ce0a51cd87844a4b197f1250c520d3cf18b19639dc2fce144de885dd1cf98a23 AS build
+FROM maven:3-eclipse-temurin-27-alpine@sha256:af1e7c1108416220d1b6cdd97b9e415671954608ebbf6d4a324a5a63bd938f15 AS build
 WORKDIR /app
 COPY pom.xml .
 RUN mvn dependency:go-offline -q
