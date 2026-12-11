@@ -1,6 +1,6 @@
 # Changelog
 
-## [5.0.1](https://github.com/Fishkob/visual-regression/compare/vrt-client-v5.0.0...vrt-client-v5.0.1) (2026-12-11)
+## [6.0.1](https://github.com/Fishkob/visual-regression/compare/vrt-client-v5.0.0...vrt-client-v6.0.1) (2026-12-11)
 
 
 ### Miscellaneous Chores
