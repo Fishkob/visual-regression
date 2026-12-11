@@ -285,8 +285,7 @@ const columns = computed<ColumnDef<AppTableFeatures, VisualTestItem>[]>(() => [
       @update:open="showConfirm = $event"
     >
       <template #description>
-        Delete <strong>{{ variantLabel }}</strong
-        >?
+        Delete <strong>{{ variantLabel }}</strong>?
       </template>
     </ConfirmDialog>
 
