@@ -64,6 +64,15 @@ export default tseslint.config(
     ],
   },
   {
+    // DTOs are data-only classes: mappers and controllers build plain object
+    // literals for them, and the classes carry no constructor invariants to
+    // preserve. typescript-eslint 8.74 ships this rule in strictTypeChecked
+    // and rejects that pattern wholesale.
+    rules: {
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
+    },
+  },
+  {
     files: ['src/**/*.ts'],
     languageOptions: {
       globals: {
