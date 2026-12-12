@@ -108,7 +108,7 @@ graph TB
         direction TB
         Intake["Intake<br/>Upload · Job Status"]
         Review["Review<br/>Approvals · Comments · Assignments<br/>Baseline History · Lifecycle"]
-        Catalog["Catalog<br/>Projects · Branches · Groups · Search"]
+        Catalog["Catalog<br/>Projects · Branches · Search"]
         Runs["Runs<br/>Run Grouping · Trends"]
         Access["Access<br/>Share Links · PDF · Storage"]
         Notifications["Notifications<br/>Webhooks"]
@@ -117,8 +117,8 @@ graph TB
 
       subgraph Internal["Internal Modules"]
         Auth["Auth · API Keys<br/>Users · Admin · Audit"]
-        Health[Health (/health)]
-        Metrics[Metrics (/metrics)]
+        Health[Health (/api/v1/health)]
+        Metrics[Metrics (/api/v1/metrics)]
         Dlq[Dead-Letter Queue]
         LogIng[Log Ingestion]
       end

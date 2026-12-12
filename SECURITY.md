@@ -12,7 +12,8 @@ contains **no details**, and a maintainer will follow up.
 
 In your report, include:
 
-- Which version / commit you are running (`/api/v1/health` reports both)
+- Which version / commit you are running (`/api/v1/health/live` reports both;
+  the detailed `/api/v1/health` needs the metrics key)
 - A description of the vulnerability and its impact
 - Steps to reproduce, or a minimal proof of concept
 - Any relevant configuration (deployment mode, reverse proxy, TLS, network)
@@ -50,7 +51,7 @@ what the code protects against.
   network path, and keeps the deployment patched.
 - Every signed-in user is **trusted to read the projects it is granted**. Teams
   ([ADR-082](docs/adr/ADR-082-team-scoped-project-access.md)) narrow that set: a
-  member sees its own teams' projects plus every _shared_ (team-less) project,
+  member sees its own teams' projects plus every project published as _shared_,
   and a route naming a project outside its scope answers `404`. A team is an
   organizational split between colleagues inside the one trust domain — it shares
   the database, the bucket, the user directory and the audit trail — so it is
@@ -73,8 +74,10 @@ what the code protects against.
 - Stored files: the bucket needs no anonymous access; the API returns
   short-lived presigned URLs, and a download is only served for a URL already
   attached to the test being read.
-- Operator surfaces: `/metrics`, `/health`, `/admin/api-keys` and `/admin/dlq`
-  are token-guarded and rate-limited; `/docs` is off in production.
+- Operator surfaces: `/metrics` and the detailed `/health` are token-guarded;
+  `/admin/api-keys` and `/admin/dlq` are token-guarded and rate-limited. `/docs`
+  is off in production, and the anonymous probes `/health/live` and
+  `/health/ready` carry status only.
 - Untrusted input: uploads are limited by size, signature and pixel budget, PDF
   page geometry is validated before rasterization, and the sidecar that parses
   PDFs has no authentication of its own and is therefore loopback-bound in the
@@ -105,7 +108,8 @@ The repository is public, and the artifacts are built here — so the chain from
 commit to artifact is part of the policy:
 
 - Every third-party action is pinned to a commit SHA; `zizmor` and `actionlint`
-  run on every change to `.github/`.
+  run on every change to `.github/workflows/`, `.github/actions/`, `action.yml`
+  or `zizmor.yml`.
 - Release images and the npm package are built from a tag that must be an
   ancestor of `main`, and carry SLSA provenance, an SPDX SBOM and a Sigstore
   attestation. See [docs/deployment.md](docs/deployment.md#verifying-a-release).

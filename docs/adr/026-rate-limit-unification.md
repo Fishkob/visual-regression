@@ -5,6 +5,8 @@
 Accepted — 2026-09-05.
 Amended 2026-11-08: the `2fa/*` entry points named below were removed with
 two-factor authentication (ADR-074).
+Amended 2026-12-12: `render` and `admin` scopes were added (ADR-052 and the
+operator surfaces).
 
 ## Context
 
@@ -25,8 +27,8 @@ table replaces `ApiKeyRateLimitBucket`. A global `RateLimitGuard` (registered
 after `AuthenticationGuard`) is a pass-through unless a handler carries
 `@RateLimit(scope)`. The decorator sits on the abuse surfaces, not on product
 traffic: upload, every credential-checking login entry point (`login`,
-`change-password`), share-link resolve, and log
-ingestion. Login-scope routes consume two buckets when a username is submitted
+`change-password`), share-link resolve, PDF page render, log ingestion, and the
+operator surfaces (`/admin/api-keys`, `/admin/dlq`). Login-scope routes consume two buckets when a username is submitted
 (`ip:<ip>` and `ip:<ip>:user:<username>`); upload consumes `apikey:<id>` for
 API-key traffic and `session:<username>` for session traffic (the IP when no
 username is known); log ingestion and share-link resolve consume `ip:<ip>`.
@@ -36,9 +38,10 @@ username is known); log ingestion and share-link resolve consume `ip:<ip>`.
   (lists, approvals) is deliberately not rate limited in this private/trusted
   network; the meaningful abuse surfaces are uploads and the anonymous
   endpoints.
-- Env collapses to `UPLOAD_RATE_LIMIT_PER_MINUTE`, `LOGIN_RATE_LIMIT_PER_MINUTE`,
-  `LOG_RATE_LIMIT_PER_MINUTE` (all "per minute", `0` disables) and
-  `TRUST_PROXY`.
+- Env collapses to `UPLOAD_RATE_LIMIT_PER_MINUTE`,
+  `LOGIN_RATE_LIMIT_PER_MINUTE`, `LOG_RATE_LIMIT_PER_MINUTE`,
+  `RENDER_RATE_LIMIT_PER_MINUTE`, `ADMIN_RATE_LIMIT_PER_MINUTE` (all "per
+  minute", `0` disables) and `TRUST_PROXY`.
 - `TRUST_PROXY` now affects only the rules keyed by `ip:<ip>` — the login-scope
   routes (the anonymous login and share-link ones among them) and log ingestion
   — shrinking its blast radius.

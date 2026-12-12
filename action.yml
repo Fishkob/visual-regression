@@ -22,7 +22,7 @@ inputs:
     required: false
     default: ""
   file:
-    description: Path to the screenshot (PNG) or PDF. Required without manifest; captures set their own.
+    description: Path to the screenshot (PNG, JPEG or WebP) or PDF. Required without manifest; captures set their own.
     required: false
     default: ""
   kind:

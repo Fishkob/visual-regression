@@ -5,6 +5,8 @@
 Accepted — 2026-10-26; partially supersedes ADR-035.
 Amended 2026-11-08: the 2FA routes named among the session-only set were removed
 (ADR-074); the rule is unchanged.
+Amended 2026-12-12: the allowlist is route metadata, not a path list; `groups`
+was removed (ADR-084).
 
 ## Context
 
@@ -52,10 +54,10 @@ repairs:
   one at `admin` made an approve-scoped CI key unable to finish a run it could
   approve test by test.
 
-The allowlist itself is unchanged; it now names the routes that cannot be
-filtered at all: `review` (the cross-project inbox) and `groups` join the list,
-because neither names a project and both returned every project's rows to an
-allowlisted key.
+The allowlist is now enforced from route metadata instead of a path list: a route
+declares whether it names a project, and an allowlisted key is refused on every
+route that does not (ADR-061, ADR-082). The cross-project inbox is the canonical
+example.
 
 ## Alternatives considered
 

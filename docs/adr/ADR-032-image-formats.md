@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted — 2026-10-25
+Accepted — 2026-10-25. Amended 2026-12-12: the runtime image is Alpine/musl
+(sharp's musl prebuilds), not glibc.
 
 ## Context
 
@@ -28,7 +29,8 @@ formats that the engine cannot decode.
 - **Dependency: `sharp` (libvips).** It decodes PNG/JPEG/WebP, enforces
   `limitInputPixels`, and provides the resize/contain/cover primitives the size
   policy needs. It is a native dependency with platform-specific binaries; the
-  Docker image uses the glibc build. Pure-JS decoders were rejected: JPEG is
+  Docker image is Alpine (`node:26-alpine`, musl) and uses `sharp`'s musl
+  prebuilds, so no `libc6-compat` shim is needed. Pure-JS decoders were rejected: JPEG is
   slow, WebP needs a wasm bundle, and neither gives a maintained resize path.
 - **Per-test `sizePolicy`** (default `FAIL`): when baseline and candidate
   dimensions differ, the image engine applies:
@@ -62,7 +64,7 @@ formats that the engine cannot decode.
 
 - A JPEG/WebP upload is lossy-converted once; hashes refer to the normalized PNG.
 - `sharp` adds native binaries to the runtime image and a platform matrix to
-  builds; the Dockerfile already uses a glibc base.
+  builds; the Alpine base uses the musl prebuilds, not a glibc build.
 - Size policy is test-level (not variant-level) in v1; it applies to image tests
   only, PDFs ignore it.
 - PAD introduces black bars that count as mismatches unless the baseline has the

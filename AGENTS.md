@@ -61,11 +61,13 @@ pnpm run format:check      # Check formatting only
 
 **Order:** `lint` → `typecheck:all` → `format` → `unitTest`
 
-**Local gate:** `./scripts/verify.sh` runs lint + typecheck + format + backend
-unit with the per-layer coverage gate + frontend unit with its per-layer coverage
-gate + the i18n parity check + the SDK drift check in one command (~2 min). It is
+**Local gate:** `./scripts/verify.sh` runs Prisma client generation, lint +
+typecheck + format checks + backend unit with the per-layer coverage gate +
+frontend unit with its per-layer coverage gate + the i18n parity check + the SDK
+drift check + the client-SDK package check in one command (~3 min). It is
 wired into `.husky/pre-push`, so a normal `git push` runs it; `--fast` skips the
-frontend suite and the SDK check, `--with-e2e` adds the backend e2e suite,
+frontend suite, the i18n check, the SDK drift check and the package check,
+`--with-e2e` adds the backend e2e suite,
 `--with-browser` the Playwright CT suite and `--with-quality` the visual + a11y
 runs in the quality image. CI runs the same checks on every push and pull
 request; `verify.sh` is what must be green before you push.

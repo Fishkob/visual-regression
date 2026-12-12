@@ -3,6 +3,8 @@
 ## Status
 
 Accepted — 2026-10-25
+Amended 2026-12-12: comments cascade with their test (ADR-064), the read is
+cursor-paged, and `ApprovalVote` was removed (ADR-066).
 
 ## Context
 
@@ -26,7 +28,8 @@ reason, and notifications via the existing webhooks.
   identity), with comparison/test ownership validated before write.
 - Creating a comment writes `review.comment` audit and a `review.comment`
   webhook outbox row; resolving writes `review.comment-resolve`. Mentions,
-  edit/delete, image pins and pagination beyond the latest 200 are v2.
+  edit/delete and image pins remain v2; the read is cursor-paged with `limit`
+  (1–200) and a `before` cursor.
 
 **Decision reasons.**
 
@@ -37,11 +40,9 @@ reason, and notifications via the existing webhooks.
   decision.
 - The reason is exposed on the approval history DTO and in the approval audit
   metadata, so reports/exports can group intended changes vs flakes vs infra.
-- The approval remains one row per finalized comparison; 4-eyes votes stay in
-  `ApprovalVote` and the final approver's reason is the decision of record. A
-  partial vote deliberately carries none: `ApprovalVote` has no reason/note
-  column, and only the vote that crosses the threshold writes them onto the
-  `Approval` (see ADR-041).
+- The approval remains one row per finalized comparison; the approver's reason is
+  the decision of record. There is no separate vote row and no quorum: one
+  approval finalizes the comparison (the 4-eyes gate was removed, ADR-066).
 
 ## Alternatives considered
 
@@ -56,9 +57,10 @@ reason, and notifications via the existing webhooks.
 
 ## Consequences
 
-- Comments survive comparison deletion (denormalized, no FK); test/project
-  deletion removes `ReviewComment`/`ApprovalVote` rows in the same transaction,
-  with `ReviewArtifactCleanupTask` as the bounded backstop (see ADR-042).
+- Comments survive comparison deletion (`comparisonId` has no foreign key);
+  deleting the test — or its branch or project — removes the thread through
+  `ReviewComment.testId`'s `ON DELETE CASCADE`. There is no `ApprovalVote` table
+  (ADR-066) and no `ReviewArtifactCleanupTask`.
 - The approval history now carries reason/note; clients that assert the old
   exact DTO shape must tolerate the new nullable fields.
 - No comment notifications beyond the webhook event (in-app unread state is a

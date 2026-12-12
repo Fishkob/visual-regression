@@ -3,6 +3,7 @@
 ## Status
 
 Accepted — 2026-10-29; partially supersedes ADR-025.
+Amended 2026-12-12: the dashboard re-added rotate and revoke beside delete.
 
 ## Context
 
@@ -27,9 +28,9 @@ still audited — `AuditService.record` writes an `api-key.delete` row in the sa
 transaction, carrying the actor and the key's name — so "who removed which
 credential, and when" survives the deleted row.
 
-The dashboard offers exactly one row action, **Delete**, on every key. Rotation
-(with its optional grace window) and revocation with a reason remain available
-on the API to callers that want them; the dashboard no longer wraps them.
+The dashboard keeps three row actions: **Rotate** (optional grace window),
+**Revoke** (optional reason) and **Delete**. Rotate and revoke preserve a trail;
+delete removes the row.
 
 ## Alternatives considered
 
@@ -50,9 +51,8 @@ on the API to callers that want them; the dashboard no longer wraps them.
 - Deleting a key frees its unique name for reuse. The audit log is the only
   artifact left that names the removed credential; `lastUsedAt`, the scope list
   and the project allowlist die with the row.
-- The UI loses the rotate and revoke dialogs (`RotateApiKeyDialog`,
-  `RevokeApiKeyDialog`); their composables and i18n keys are gone with them, so
-  the page has one action and no state machine per row.
+- The UI keeps separate rotate and revoke dialogs (`RotateApiKeyDialog`,
+  `RevokeApiKeyDialog`) beside Delete; the row's state decides which are visible.
 - Coverage follows the rule: the service unit test asserts a delete on a used key
   succeeds and writes the audit row, and the lifecycle e2e asserts that `DELETE`
   on a used key returns `200`, that the raw key then answers `401`, and that the

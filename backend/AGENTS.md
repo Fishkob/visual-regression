@@ -9,21 +9,21 @@ src/
   swagger-app.module.ts          # Swagger doc export only
   config/                        # NestJS config + env validation (Joi)
   prisma/                        # PrismaModule, PrismaConnection, PrismaUnitOfWork, BaseRepository, client re-exports
-    common/
-      domain/                      # Interfaces + DI tokens + observability-event type
-      dto/                         # Shared DTOs (error-response, pagination, paginated-response)
-      http/                        # AllExceptionsFilter, LoggingInterceptor, pipes
-      infrastructure/              # Implementations (retry-policy)
-      logging/                     # AppLoggerService
-      tracker/                     # Operation tracker (metrics + logs)
-      utils/                       # assertNever, is-string, exception-status, paginated-query, with-timeout
+  common/
+    domain/                      # Interfaces + DI tokens + observability-event type
+    dto/                         # Shared DTOs (error-response, pagination, paginated-response)
+    http/                        # AllExceptionsFilter, LoggingInterceptor, pipes
+    infrastructure/              # Implementations (retry-policy)
+    logging/                     # AppLoggerService
+    tracker/                     # Operation tracker (metrics + logs)
+    utils/                       # assertNever, is-string, exception-status, paginated-query, with-timeout
   modules/
-    internal/                    # comparison-engine, data-deletion, storage, job-queue, health, dlq, metrics, logging
+    internal/                    # admin, api-keys, audit, auth, comparison-engine, data-deletion, dlq, health, job-queue, logging, metrics, pdf-sidecar, rate-limit, storage, teams, users, webhooks, worker
     public/visualTest/
       core/                      # Domain entities, policies, repositories, application services
       intake/                    # Upload controllers, pipelines, workers
-      review/                    # Inbox, approvals/votes, comments, assignments, test reads + commands
-      catalog/                   # Projects, groups, branches, global search
+      review/                    # Inbox, approvals, comments, assignments, test reads + commands
+      catalog/                   # Projects, branches, global search
       runs/                      # Run lifecycle, JUnit/HTML/CSV reports, trends
       access/                    # Share links, PDF render/download, storage-retention settings
       notifications/             # Webhook endpoint administration (delivery lives in internal/webhooks)
@@ -38,21 +38,20 @@ src/
 
 ## File Naming
 
-| Type         | Pattern                    | Example                         |
-| ------------ | -------------------------- | ------------------------------- |
-| Source       | `kebab-case.ts`            | `test-command.service.ts`       |
-| Module       | `kebab-case.module.ts`     | `visual-test.module.ts`         |
-| Controller   | `kebab-case.controller.ts` | `tests.controller.ts`           |
-| Service      | `kebab-case.service.ts`    | `rustfs-storage.service.ts`     |
-| Entity       | `kebab-case.entity.ts`     | `comparison.entity.ts`          |
-| Value object | `kebab-case.vo.ts`         | `variant.vo.ts`                 |
-| DTO          | `kebab-case.dto.ts`        | `upload.dto.ts`                 |
-| Interface    | `kebab-case.interface.ts`  | `storage-provider.interface.ts` |
-| Event        | `kebab-case.event.ts`      | `comparison-completed.event.ts` |
-| Policy       | `kebab-case.policy.ts`     | `threshold-policy.ts`           |
-| Type         | `kebab-case.types.ts`      | `visual-test.types.ts`          |
-| Spec         | `kebab-case.spec.ts`       | `test-command.service.spec.ts`  |
-| E2E spec     | `kebab-case.e2e-spec.ts`   | `comparisons.e2e-spec.ts`       |
+| Type         | Pattern                    | Example                              |
+| ------------ | -------------------------- | ------------------------------------ |
+| Source       | `kebab-case.ts`            | `test-command.service.ts`            |
+| Module       | `kebab-case.module.ts`     | `visual-test-application.module.ts`  |
+| Controller   | `kebab-case.controller.ts` | `tests-queries.controller.ts`        |
+| Service      | `kebab-case.service.ts`    | `rustfs-storage.service.ts`          |
+| Entity       | `kebab-case.entity.ts`     | `comparison.entity.ts`               |
+| Value object | `kebab-case.vo.ts`         | `variant.vo.ts`                      |
+| DTO          | `kebab-case.dto.ts`        | `upload.dto.ts`                      |
+| Interface    | `kebab-case.interface.ts`  | `storage-provider.interface.ts`      |
+| Policy       | `kebab-case.policy.ts`     | `threshold-policy.ts`                |
+| Type         | `kebab-case.types.ts`      | `visual-test.types.ts`               |
+| Spec         | `kebab-case.spec.ts`       | `test-command.service.spec.ts`       |
+| E2E spec     | `kebab-case.e2e-spec.ts`   | `comparison-job-cascade.e2e-spec.ts` |
 
 ## Path Aliases
 
@@ -71,7 +70,7 @@ src/
 - Ablage: Specs in `test/unit/` spiegeln `src/`; Basisname = Quellname + `.spec.ts`.
 - DI-basierte Units (Services/Controller/Repositories): Dependencies als `Mocked<X>` deklarieren; in `beforeEach` via `createMock<X>()` (`@test/utils/create-mock`) erzeugen und per `Test.createTestingModule({ providers: [{ provide: X, useValue: mock }] }).compile()` verdrahten; Unit via `module.get(X)`.
 - Reine Funktionen (Pipes/Policies/Mapper/VOs): kein NestJS-Modul — direkt instanziieren, plain `expect(...)`.
-- Fixtures: lokale Factorys in der Spec (`function makeScreenshot(overrides = {})`), keine Shared Entity-Builder. Geteilt sind nur `createMock`, `createMockLogger`, `createMockFile`, `createMockStorage`, `createMockUoW` (`test/utils/mocks.ts`).
+- Fixtures: lokale Factorys in der Spec (`function makeScreenshot(overrides = {})`), keine Shared Entity-Builder. Geteilt sind nur `createMock` (`test/utils/create-mock.ts`) sowie `createMockLogger`, `createMockFile`, `createMockStorage`, `createMockUoW` (`test/utils/mocks.ts`).
 - `afterEach`: in jeder Spec `afterEach(() => { vi.restoreAllMocks(); })`.
 - Naming: einklassige Dateien → `describe('ClassName')`; Multi-Funktions-Module → `describe('fileName')` mit innerem `describe('functionName')`. `it()`-Beschreibungen verhaltensorientiert, dritte Person, ohne "should": `it('rejects an unknown kind')`.
 - Assertions: Aufrufe → `toHaveBeenCalledWith(...)`, Ergebnisse → `toEqual(...)`, Fehler → `rejects.toMatchObject({ code: … })` / `rejects.toThrow(...)`.

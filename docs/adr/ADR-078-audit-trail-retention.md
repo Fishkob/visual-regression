@@ -5,6 +5,7 @@
 Accepted — 2026-11-13. Supersedes the "`AuditEvent` is kept forever" half of
 [ADR-050](./ADR-050-approval-votes-are-audit.md); its vote-retention decision is
 already superseded by [ADR-066](./ADR-066-remove-the-four-eyes-approval-gate.md).
+Amended 2026-12-12: the task-file count is no longer stated (it drifts).
 
 Enforced by: `AUDIT_RETENTION_DAYS` (`config/env.validation.ts`,
 `AppConfigService.auditRetention`), `AuditRetentionTask` and its registration in
@@ -49,7 +50,7 @@ The audit trail is pruned after a configurable window.
   `BRANCH_RETENTION_DAYS`), because "keep everything" must remain reachable for a
   deployment with a compliance duty and cannot be expressed as a number of days.
 - **One task, in the worker.** `AuditRetentionTask` deletes rows older than the
-  cutoff under its own advisory lock, next to the other eleven task files, and
+  cutoff under its own advisory lock, next to the other maintenance tasks, and
   reports `cleanup_audit_events_deleted` / `cleanup_audit_events_last_run`. It
   deletes in batches of 10 000 ids (each batch its own transaction) and stops at
   100 batches per run: the first sweep after an upgrade faces a backlog on a table

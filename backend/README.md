@@ -82,7 +82,7 @@ pnpm run start:prod
 Or directly with Node:
 
 ```bash
-node dist/main.js
+node dist/src/main.js
 ```
 
 ---
@@ -108,10 +108,11 @@ docker compose -f docker-compose.infra.yml up -d
 
 ## 5. Prepare the Database
 
-Apply Prisma schema:
+The Compose stack applies the committed migrations in the one-shot `db-migrate`
+service, which runs as part of `docker compose up`. To run it again explicitly:
 
 ```bash
-docker compose exec backend npx prisma migrate deploy
+docker compose run --rm db-migrate
 ```
 
 or locally:
@@ -161,20 +162,22 @@ Default base URL:
 http://localhost:3000/api/v1
 ```
 
-| Endpoint                     | Description                                                    |
-| ---------------------------- | -------------------------------------------------------------- |
-| `GET /api/v1/health`         | Full health check (database, storage, queues, worker, sidecar) |
-| `GET /api/v1/health/live`    | Liveness probe (process up)                                    |
-| `GET /api/v1/health/ready`   | Readiness probe (same payload as `/health`)                    |
-| `GET /api/v1/health/db`      | Database status                                                |
-| `GET /api/v1/health/storage` | Storage status                                                 |
-| `GET /api/v1/docs`           | Swagger documentation                                          |
+| Endpoint                     | Description                                                                              |
+| ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `GET /api/v1/health`         | Full health check (database, storage, queues, worker, sidecar); `x-metrics-key` required |
+| `GET /api/v1/health/live`    | Liveness probe (process up, build info); anonymous                                       |
+| `GET /api/v1/health/ready`   | Readiness probe (statuses only, no internals); anonymous                                 |
+| `GET /api/v1/health/db`      | Database status; `x-metrics-key` required                                                |
+| `GET /api/v1/health/storage` | Storage status; `x-metrics-key` required                                                 |
+| `GET /api/v1/docs`           | Swagger UI + OpenAPI document (only when `SWAGGER_ENABLED=true`)                         |
 
-Example:
+Example (the detailed endpoints need the metrics key, which is empty by default):
 
 ```bash
-curl http://localhost:3000/api/v1/health
+curl -H "x-metrics-key: $METRICS_API_KEY" http://localhost:3000/api/v1/health
 ```
+
+Without a key, use the anonymous probe `GET /api/v1/health/live`.
 
 Expected response (`DetailedHealthDto`; `worker`/`pdf-sidecar` are `skipped` when their URLs are not configured):
 
@@ -215,14 +218,14 @@ Expected response (`DetailedHealthDto`; `worker`/`pdf-sidecar` are `skipped` whe
 
 ## 8. Production Checklist
 
-| Area          | Task                                     |
-| ------------- | ---------------------------------------- |
-| `.env`        | Set production credentials (DB, Storage) |
-| Prisma        | Run `npx prisma migrate deploy`          |
-| Docker        | Use `docker-compose.yml`                 |
-| Logging       | JSON logs via `nestjs-pino` for ELK/Loki |
-| Monitoring    | `/api/v1/health` endpoints for probes    |
-| Reverse Proxy | Use Nginx/Traefik for HTTPS termination  |
+| Area          | Task                                                                                                |
+| ------------- | --------------------------------------------------------------------------------------------------- |
+| `.env`        | Set production credentials (DB, Storage)                                                            |
+| Prisma        | Run `docker compose run --rm db-migrate`                                                            |
+| Docker        | Use `docker-compose.yml`                                                                            |
+| Logging       | JSON logs via `nestjs-pino` for ELK/Loki                                                            |
+| Monitoring    | `/api/v1/health/live` and `/api/v1/health/ready` for probes; `/api/v1/health` needs the metrics key |
+| Reverse Proxy | Use Nginx/Traefik for HTTPS termination                                                             |
 
 ---
 
@@ -239,14 +242,16 @@ cp backend/.env.local.example backend/.env.local  # adjust values
 # 3. Start containers and backend
 docker compose up -d --build
 
-# 4. Run database setup
-docker compose exec backend npx prisma migrate deploy
+# 4. Database migrations run in the one-shot db-migrate service
+#    (already triggered by `docker compose up`; re-run with:)
+docker compose run --rm db-migrate
 
-# 5. Verify system health
-curl http://localhost:3000/api/v1/health
+# 5. Verify the process is up (anonymous probe)
+curl http://localhost:3000/api/v1/health/live
 ```
 
-You should see a `DetailedHealthDto` with `"status": "ok"` (see [Accessing the API](#7-accessing-the-api)).
+The detailed `DetailedHealthDto` at `/api/v1/health` needs
+`-H "x-metrics-key: $METRICS_API_KEY"` (see [Accessing the API](#7-accessing-the-api)).
 
 ---
 

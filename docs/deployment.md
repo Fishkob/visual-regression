@@ -11,8 +11,10 @@ Deploys the full stack (backend, worker, frontend, pdf-sidecar, PostgreSQL, Rust
 ## Environment Variables
 
 Both deployment paths read the same variables. [`.env.example`](../.env.example)
-documents every one of them inline and is the reference to copy for Compose; the
-table below is the subset a first deployment usually has to change.
+documents the Compose-facing ones inline and is the reference to copy for Compose;
+the remaining knobs (operator keys, rate limits, session TTLs, log level) are
+listed in [`backend/.env.local.example`](../backend/.env.local.example). The table
+below is the subset a first deployment usually has to change.
 
 | Variable                                              | Controls                                                                                    |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -129,7 +131,8 @@ written outside the storage quota), login attempts per IP
 120). Exceeding a limit returns `429` with a `Retry-After` header.
 
 The render rule is unbilled on purpose (render-cache objects bypass the project
-quota), so it stays deliberately tighter than the upload rule. The defaults are
+quota), so it gets its own bucket per credential; it defaults to 240, the same as
+uploads. The defaults are
 also what an installation gets that never sets the vars — the Helm chart sets
 none of them — so a deployment that depends on a specific value must pin it
 explicitly in its env/`values.yaml`.
@@ -153,12 +156,12 @@ there.
 
 ## Health Endpoints
 
-| Endpoint                        | Auth            | Use                                              |
-| ------------------------------- | --------------- | ------------------------------------------------ |
-| `/health/live`                  | anonymous       | liveness probe (also the image `HEALTHCHECK`)    |
-| `/health/ready`                 | anonymous       | readiness probe; statuses only, no error strings |
-| `/health`                       | `x-metrics-key` | full diagnostics incl. probe latencies/messages  |
-| `/health/db`, `/health/storage` | `x-metrics-key` | single-dependency diagnostics                    |
+| Endpoint                                      | Auth            | Use                                              |
+| --------------------------------------------- | --------------- | ------------------------------------------------ |
+| `/api/v1/health/live`                         | anonymous       | liveness probe (also the image `HEALTHCHECK`)    |
+| `/api/v1/health/ready`                        | anonymous       | readiness probe; statuses only, no error strings |
+| `/api/v1/health`                              | `x-metrics-key` | full diagnostics incl. probe latencies/messages  |
+| `/api/v1/health/db`, `/api/v1/health/storage` | `x-metrics-key` | single-dependency diagnostics                    |
 
 The probe endpoints must stay anonymous (a kubelet carries no key), so they
 report only which dependency is unhealthy. The detailed view names the raw probe
@@ -523,8 +526,8 @@ The platform tag and the client version are different numbers — the two lines
 release independently:
 
 ```bash
-VRT_VERSION=X.Y.Z          # the platform release, e.g. 5.0.0
-VRT_CLIENT_VERSION=X.Y.Z   # the client release, e.g. 4.0.0
+VRT_VERSION=X.Y.Z          # the platform release, e.g. 6.0.0
+VRT_CLIENT_VERSION=X.Y.Z   # the client release, e.g. 5.0.0
 
 # Container image: provenance, SBOM and the signed attestation
 gh attestation verify "oci://ghcr.io/fishkob/visual-regression-backend:${VRT_VERSION}" \

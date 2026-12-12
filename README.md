@@ -12,9 +12,10 @@ change on a review page built for finding the one block that moved.
 Built for a **private network** — you run it inside your own infrastructure, one
 operator and one trust domain, on `docker compose` or Kubernetes. Teams own
 projects and decide who sees them
-([ADR-082](docs/adr/ADR-082-team-scoped-project-access.md)): a project without a
-team stays **shared** and visible to every signed-in user, so a fresh install
-behaves like one team. Isolation between mutually distrusting customers is
+([ADR-082](docs/adr/ADR-082-team-scoped-project-access.md),
+[ADR-083](docs/adr/ADR-083-project-always-has-a-team.md)): every project has one
+owning team, and a project can additionally be published as **shared** and read by
+every signed-in user. Isolation between mutually distrusting customers is
 deliberately not a boundary, so the host, the network path and TLS are yours to
 own ([SECURITY.md](SECURITY.md)). No cloud account, no per-snapshot billing.
 
@@ -118,7 +119,7 @@ the test. It is on npm as `@fishkob/vrt` and has its own version line — it spe
 ([client SDK](client-sdk/README.md#playwright-captures)):
 
 ```bash
-npm i @fishkob/vrt
+npm i @fishkob/vrt@5
 ```
 
 ```ts
@@ -235,8 +236,9 @@ More detail and diagrams: [docs/architecture/overview.md](docs/architecture/over
 Every release is a semver tag and the **Latest release** badge above shows the
 newest; the changelog is generated from conventional commits. The local gate
 (`./scripts/verify.sh`) runs lint, typecheck, the backend and frontend unit suites
-with a per-layer coverage gate, the i18n parity check and the SDK drift check;
-`--with-e2e` and `--with-browser` add the HTTP and Playwright suites, and
+with a per-layer coverage gate, the i18n parity check, the SDK drift check and the
+client-SDK package check; `--with-e2e` and `--with-browser` add the HTTP and
+Playwright suites, and
 `--with-quality` the visual and accessibility runs in the quality image.
 
 The screenshots above are that suite's own baselines: the gallery renders every
@@ -255,7 +257,9 @@ explicitly out of scope, and the disclosure process.
   (create, rotate, revoke) is session-only, so a leaked CI key cannot mint a new one.
 - `POST /admin/api-keys` and `/admin/dlq` sit outside the product auth surface and
   are protected by `ADMIN_API_KEY`, so the first key can be provisioned before any
-  credential exists. They, `/metrics` and `/health` are token-guarded and rate-limited.
+  credential exists. The two admin routes are rate-limited; `/metrics` and the
+  detailed `/health` are token-guarded (the probes `/health/live` and
+  `/health/ready` are anonymous).
 - Screenshots and PDFs are served as short-lived presigned URLs; the bucket needs no
   anonymous access.
 - Webhook endpoints are admin-only and pass an SSRF guard (loopback, link-local and

@@ -236,7 +236,7 @@ Endpoint create/update/delete are audited (`webhook.create`, `webhook.update`, `
 The URL is admin-controlled, but a webhook turns it into a server-side request, so endpoint URLs are validated on create and update:
 
 - `http`/`https` only, max 2048 characters, no `user:password@` in the URL.
-- Blocked hosts: `localhost`, `*.localhost`, `metadata.google.internal`, `metadata.goog`, `0.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16` (cloud metadata), `100.64.100.200`, the whole `::/96` range (unspecified, loopback, IPv4-compatible and IPv4-mapped — including `[::ffff:127.0.0.1]` and its hex form `[::ffff:7f00:1]`), and `fe80::/10`.
+- Blocked hosts: `localhost`, `*.localhost`, `metadata.google.internal`, `metadata.goog`, `0.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16` (cloud metadata), `100.64.0.0/10` (CGNAT; includes the `100.64.100.200` metadata address), the whole `::/96` range (unspecified, loopback, IPv4-compatible and IPv4-mapped — including `[::ffff:127.0.0.1]` and its hex form `[::ffff:7f00:1]`), and `fe80::/10`.
 - **RFC1918 addresses stay allowed** — the product is self-hosted in private networks, so `10.x`, `172.16–31.x` and `192.168.x` receivers are legitimate targets.
 - **Redirects are not followed.** A `301`/`302`/`307`/`308` is recorded as a failed delivery with `HTTP 3xx`, because following it would bypass the host check above.
 - Residual risk: the check is hostname-only and does not resolve DNS, so a name that points at a blocked address (a wildcard resolver such as `nip.io`, or DNS rebinding) is not caught. Keep endpoints inside your network.

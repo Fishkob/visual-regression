@@ -4,6 +4,7 @@
 
 Accepted — 2026-08-24; the delete-only-for-unused-key rule is superseded by
 [ADR-047](./ADR-047-delete-removes-an-api-key.md).
+Amended 2026-12-12: the session slide is capped by ADR-053's absolute lifetime.
 Amended 2026-11-08: the login pair lost its second step when two-factor
 authentication was removed (ADR-074); `POST /auth/login` is the only credential
 endpoint.
@@ -36,7 +37,8 @@ credentials:
   they can never drift; the `secure` flag is set when `AUTH_COOKIE_SECURE` is
   true or the request itself arrived over TLS. An
   active session slides: once it is past half its TTL, each use extends it by a
-  full TTL, so a session in continuous use never expires.
+  full TTL, capped at `AUTH_SESSION_ABSOLUTE_MAX_DAYS` from first login
+  (ADR-053), so a session in continuous use still expires.
 - **API key (CI/scripts)** — `POST /api/v1/admin/api-keys` (guarded by the
   `x-admin-key` header holding `ADMIN_API_KEY`) creates a key. The raw key is 256
   bits of base64url entropy, shown once at creation; only its SHA-256 hash is

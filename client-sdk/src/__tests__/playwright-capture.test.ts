@@ -99,6 +99,21 @@ describe('createVrt', () => {
     expect((captures[0]!.file as Blob).type).toBe('application/pdf');
   });
 
+  it('keeps the JPEG/WebP MIME type of an image buffer', async () => {
+    const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
+    await client().capture(testInfo(), jpeg);
+    const [jpegCaptures] = uploadManyMock.mock.calls[0]!;
+    expect((jpegCaptures[0]!.file as Blob).type).toBe('image/jpeg');
+
+    uploadManyMock.mockClear();
+    const webp = new Uint8Array([
+      0x52, 0x49, 0x46, 0x46, 0x00, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50,
+    ]);
+    await client().capture(testInfo(), webp);
+    const [webpCaptures] = uploadManyMock.mock.calls[0]!;
+    expect((webpCaptures[0]!.file as Blob).type).toBe('image/webp');
+  });
+
   it('uploads a Blob as it is', async () => {
     const blob = new Blob([PDF], { type: 'application/pdf' });
 

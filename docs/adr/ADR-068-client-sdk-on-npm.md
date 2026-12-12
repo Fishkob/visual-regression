@@ -19,6 +19,8 @@ to npm` step in
 and by `scripts/check-client-sdk-package.sh`, which packs the package and
 imports every subpath.
 
+Amended 2026-12-12: provenance is on; the repository is public (ADR-072).
+
 ## Context
 
 ADR-056 shipped the client as a tarball attached to each GitHub release and
@@ -58,18 +60,18 @@ client are not in conflict; they never were.
    workflow, and the version in the tarball is the release tag — the same rule
    ADR-056 applied to the release asset.
 2. **Consumers pin the exact version** their server runs. The docs show
-   `npm i @fishkob/vrt@3.4.0`, never a range; the repository's `.npmrc` keeps
+   `npm i @fishkob/vrt@5.0.0`, never a range; the repository's `.npmrc` keeps
    `save-exact=true` for its own installs. npm allows ranges; the docs do not
    ask for them.
 3. **The release tarball stays as an offline mirror.** A deployment without
    registry access installs the same bytes from the release asset. It stops
    being the documented default install.
-4. **No provenance is claimed.** npm restricts provenance to public source
-   repositories, and this repository is private. The workflow authenticates
-   with an `NPM_TOKEN` secret. Trusted publishing (OIDC) replaces the token once
-   the package exists and its trusted publisher is configured on npmjs.com; a
-   publish from this repository must then set `NPM_CONFIG_PROVENANCE=false`, or
-   npm fails for lack of a public source.
+4. **Provenance is on.** npm attests a public source repository, and this
+   repository is public since the 1.0.0 baseline, so the published tarball links
+   back to the commit and workflow that built it (ADR-072). The workflow sets
+   `NPM_CONFIG_PROVENANCE=true` and authenticates with an `NPM_TOKEN` secret;
+   trusted publishing (OIDC) can replace the token once the package config
+   records the workflow as its publisher.
 5. **The packaging gate stays, and now proves the licence ships.** The tarball
    must contain `LICENSE`, and the manifest must declare public access.
 

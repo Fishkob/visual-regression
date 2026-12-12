@@ -30,13 +30,10 @@ Output: `frontend/dist/`
 
 ## Configuration
 
-Environment variables in `.env.local` (if needed):
-
-```
-VITE_API_BASE_URL=http://localhost:3000
-```
-
-In dev, Vite proxies `/api/*` to `localhost:3000`, so the variable is only needed when the backend is served from a different origin.
+No API-origin variable is needed: the app calls `/api/v1` on its own origin. Vite
+proxies `/api/*` to `localhost:3000` in development, and nginx proxies it to the
+backend in Docker. Serving the UI and API from different origins therefore needs a
+proxy in front, not a frontend env var.
 
 ---
 
