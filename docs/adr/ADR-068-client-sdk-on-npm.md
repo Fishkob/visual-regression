@@ -60,7 +60,7 @@ client are not in conflict; they never were.
    workflow, and the version in the tarball is the release tag — the same rule
    ADR-056 applied to the release asset.
 2. **Consumers pin the exact version** their server runs. The docs show
-   `npm i @fishkob/vrt@5.0.0`, never a range; the repository's `.npmrc` keeps
+   `npm i @fishkob/vrt@6.0.1`, never a range; the repository's `.npmrc` keeps
    `save-exact=true` for its own installs. npm allows ranges; the docs do not
    ask for them.
 3. **The release tarball stays as an offline mirror.** A deployment without

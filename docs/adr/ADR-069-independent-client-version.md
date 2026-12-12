@@ -6,7 +6,7 @@ Accepted — 2026-11-07. Supersedes decision 2 of
 [ADR-068](./ADR-068-client-sdk-on-npm.md) — "the version in the tarball is the
 release tag" — and the install guidance that followed from it.
 
-Amended 2026-12-12: the docs pin the major (`@fishkob/vrt@5`) or the exact
+Amended 2026-12-12: the docs pin the major (`@fishkob/vrt@6`) or the exact
 version; the repository's own installs keep `save-exact=true`.
 
 The baseline it chose (`client-sdk: 3.5.0`) is superseded by
@@ -69,7 +69,7 @@ any version is equally safe.
 - **One changelog per artifact.** The client changelog lists client changes
   instead of repeating the platform's.
 - **The version is pinned by the consumer.** The docs ask for the major
-  (`@fishkob/vrt@5`) or the exact version; what changes is that the number now
+  (`@fishkob/vrt@6`) or the exact version; what changes is that the number now
   means something for the artifact they are installing.
 
 ## Alternatives Considered
