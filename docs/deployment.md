@@ -526,8 +526,8 @@ The platform tag and the client version are different numbers — the two lines
 release independently:
 
 ```bash
-VRT_VERSION=X.Y.Z          # the platform release, e.g. 6.0.0
-VRT_CLIENT_VERSION=X.Y.Z   # the client release, e.g. 5.0.0
+VRT_VERSION=X.Y.Z          # the platform release, e.g. 6.0.1
+VRT_CLIENT_VERSION=X.Y.Z   # the client release, e.g. 6.0.1
 
 # Container image: provenance, SBOM and the signed attestation
 gh attestation verify "oci://ghcr.io/fishkob/visual-regression-backend:${VRT_VERSION}" \
