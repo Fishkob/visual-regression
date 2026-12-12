@@ -42,19 +42,19 @@ images:
   # overwrites them.
   backend:
     name: visual-regression-backend
-    tag: 7.0.0
+    tag: 7.0.1
   frontend:
     name: visual-regression-frontend
-    tag: 7.0.0
+    tag: 7.0.1
   worker:
     name: visual-regression-worker
-    tag: 7.0.0
+    tag: 7.0.1
   pdfSidecar:
     name: pdf-sidecar
-    tag: 7.0.0
+    tag: 7.0.1
   migrate:
     name: visual-regression-migrate
-    tag: 7.0.0
+    tag: 7.0.1
 
 tls:
   enabled: false
