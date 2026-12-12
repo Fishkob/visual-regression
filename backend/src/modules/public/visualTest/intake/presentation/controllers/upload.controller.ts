@@ -63,7 +63,7 @@ export class UploadController {
   @UseInterceptors(FileInterceptor('file'))
   @ApiSecurity('apiKeyAuth')
   @ApiOperation({
-    summary: 'Upload a file (image or PDF) and compare with the baseline',
+    summary: 'Upload a file (PNG image or PDF) and compare with the baseline',
   })
   @ApiConsumes('multipart/form-data')
   // The body schema is declared here rather than via `type: UploadDocumentDto`:
@@ -81,7 +81,7 @@ export class UploadController {
         file: {
           type: 'string',
           format: 'binary',
-          description: 'File to upload (image or PDF)',
+          description: 'File to upload (PNG image or PDF)',
         },
         viewport: { type: 'string', example: '1920x1080' },
         browser: { type: 'string', example: 'Chrome' },

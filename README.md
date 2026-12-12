@@ -158,10 +158,10 @@ in the UI; a capture never creates one (a project always has an owning team,
 ADR-083). Its first upload creates the branch and the baseline, later captures are
 compared against it. The project name is yours. `viewport`, `browser` and `environment`
 are the Variant — matched verbatim, case included, so a changed value is a new
-baseline that passes without comparing. A buffer or a PDF works the same way:
+baseline that passes without comparing. A PNG buffer or a PDF works the same way:
 `vrt.capture(testInfo, await page.pdf(), { kind: "pdf" })`. Any other stack posts
 the same fields to `/api/v1/projects/:project/tests/:test/upload?testKind=image`
-([curl](docs/ci-integration.md#2-upload-and-wait)).
+([curl](docs/ci-integration.md#2-upload-and-wait)). Image uploads are PNG-only.
 
 One element instead of the page is the same call with the element's screenshot —
 a CSS selector, `getByRole` or `getByTestId`:

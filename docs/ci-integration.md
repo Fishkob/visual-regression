@@ -354,7 +354,7 @@ The dashboard shows these on the project's Trends page. The underlying `Comparis
 
 ## 6. Notes and limits
 
-- **Formats:** image uploads accept PNG, JPEG and WebP; JPEG/WebP are normalized to PNG at intake, without applying EXIF orientation — a capture that relies on it lands rotated. A dimension mismatch follows the test's size policy (`FAIL` default, `PAD`, `CROP`, `RESIZE`).
+- **Formats:** image uploads accept **PNG only**. JPEG and WebP are rejected with `400` — capture losslessly (Playwright and browser screenshots are PNG by default) so a recompressed capture cannot drift from its baseline. A dimension mismatch follows the test's size policy (`FAIL` default, `PAD`, `CROP`, `RESIZE`); PDFs are the other kind.
 - **Variant:** `viewport`, `browser` and `environment` are the baseline's identity and are matched verbatim, case included. Keep them identical across runs: a changed value is a new variant, whose first upload creates a baseline and passes without comparing.
 - **Branch:** omit `branch` to use the project default; a new branch inherits the target branch's baseline. Pass the branch that produced the capture. Approving on a branch never touches the target — what to do after the merge is in [branches.md](branches.md).
 - **Wait cap:** the API accepts `wait` up to 30 seconds per request. Loop for longer budgets.

@@ -73,7 +73,7 @@ manifest mode it also bounds the uploads.
 | `api-key`         | required | Sent as the `x-api-key` header; store it as a repository secret.   |
 | `project`         | `""`     | Project name. Required without `manifest`.                         |
 | `test`            | `""`     | Test name. Required without `manifest`.                            |
-| `file`            | `""`     | PNG, JPEG, WebP or PDF path. Required without `manifest`.          |
+| `file`            | `""`     | PNG or PDF path. Required without `manifest`.                      |
 | `kind`            | `image`  | `image` or `pdf`.                                                  |
 | `viewport`        | `""`     | Variant coordinate, e.g. `1920x1080`. Required without `manifest`. |
 | `browser`         | `""`     | Variant coordinate, e.g. `Chromium`. Required without `manifest`.  |

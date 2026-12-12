@@ -25,7 +25,7 @@ This directory documents the key architectural decisions for the Visual Regressi
 | 029 | [Webhook Delivery](./ADR-029-webhook-delivery.md)                                                                                      | Accepted                                                              |
 | 030 | [Run Grouping](./ADR-030-run-grouping.md)                                                                                              | Accepted                                                              |
 | 031 | [Users, Roles & Permissions](./ADR-031-users-roles-permissions.md)                                                                     | Accepted (per-project ACL alternative replaced by 082)                |
-| 032 | [Image Formats & Size Policy](./ADR-032-image-formats.md)                                                                              | Accepted                                                              |
+| 032 | [Image Formats & Size Policy](./ADR-032-image-formats.md)                                                                              | Accepted (JPEG/WebP intake superseded by 085; size policy stands)     |
 | 033 | [Comparison Outcome History](./ADR-033-comparison-outcome-history.md)                                                                  | Accepted (project attribution superseded by 049)                      |
 | 034 | [Auth Hardening](./ADR-034-auth-hardening.md)                                                                                          | Accepted                                                              |
 | 035 | [API Key Scopes](./ADR-035-api-key-scopes.md)                                                                                          | Accepted (enforcement superseded by 045)                              |
@@ -78,6 +78,7 @@ This directory documents the key architectural decisions for the Visual Regressi
 | 082 | [Project Access Is Scoped by Team Membership](./ADR-082-team-scoped-project-access.md)                                                 | Accepted (partially supersedes 031; decisions 1–2 superseded by 083)  |
 | 083 | [A Project Always Has a Team, and “Everyone” Is a Flag](./ADR-083-project-always-has-a-team.md)                                        | Accepted (partially supersedes 082)                                   |
 | 084 | [The Team Is the Only Project Axis (Groups Are Dropped)](./ADR-084-team-is-the-only-project-axis.md)                                   | Accepted (retires the `Group` term)                                   |
+| 085 | [Uploads Are PNG-Only](./ADR-085-png-only-uploads.md)                                                                                  | Accepted (supersedes the JPEG/WebP half of 032)                       |
 
 ## Numbering
 
