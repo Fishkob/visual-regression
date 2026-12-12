@@ -25,7 +25,7 @@ A named test belonging to a Project. Has a `kind` discriminator (`image` or `pdf
 _Avoid_: Snapshot, test case
 
 **Screenshot**:
-An image or PDF capture for a UnifiedTest. Two types: BASELINE (accepted reference) and CURRENT (under evaluation). For PDF tests, screenshots store PDF URLs rather than image URLs.
+An image or PDF capture for a UnifiedTest. Two types: BASELINE (accepted reference) and CURRENT (under evaluation). Image captures are PNG only — the upload route rejects JPEG/WebP rather than re-encoding them (ADR-085). For PDF tests, screenshots store PDF URLs rather than image URLs.
 _Avoid_: Image, capture, snapshot
 
 **Variant**:

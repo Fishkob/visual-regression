@@ -83,22 +83,26 @@ describe('FileValidationPipe', () => {
     expect(() => pipe.transform(file)).toThrow(/Invalid mime type/);
   });
 
-  it('accepts image/jpeg (normalized later in intake)', () => {
+  it('rejects image/jpeg (PNG is the only image format)', () => {
     const file = {
       mimetype: 'image/jpeg',
       size: 1000,
       buffer: Buffer.alloc(100),
     } as unknown as Express.Multer.File;
-    expect(pipe.transform(file)).toBe(file);
+    expect(() => pipe.transform(file)).toThrow(
+      /Invalid mime type: image\/jpeg/,
+    );
   });
 
-  it('accepts image/webp (normalized later in intake)', () => {
+  it('rejects image/webp (PNG is the only image format)', () => {
     const file = {
       mimetype: 'image/webp',
       size: 1000,
       buffer: Buffer.alloc(100),
     } as unknown as Express.Multer.File;
-    expect(pipe.transform(file)).toBe(file);
+    expect(() => pipe.transform(file)).toThrow(
+      /Invalid mime type: image\/webp/,
+    );
   });
 
   it('rejects file too large', () => {

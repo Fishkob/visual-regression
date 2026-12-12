@@ -35,7 +35,6 @@ import { AuditService } from '@internal/audit/audit.service';
 import { AUDIT_ACTIONS } from '@internal/audit/audit.types';
 import type { JobData } from '@common/domain/job-data.types';
 import { RunUploadRecorder } from '@public/visualTest/intake/application/run-upload-recorder';
-import { ImageNormalizer } from '@public/visualTest/core/application/services/image-normalizer.service';
 import { UnifiedTestRepository } from '@public/visualTest/core/infrastructure/repositories/unified-test.repository';
 import { BranchRepository } from '@public/visualTest/core/infrastructure/repositories/branch.repository';
 import type { ResolvedBranch } from '@public/visualTest/core/application/services/branch-resolver.service';
@@ -95,7 +94,6 @@ export class UploadIntake {
     @Inject(JOB_PRODUCER) private readonly jobQueue: IJobProducer,
     @Inject(PDF_PAGE_COUNTER) private readonly pageCounter: IPdfPageCounter,
     private readonly runUploads: RunUploadRecorder,
-    private readonly images: ImageNormalizer,
     private readonly tests: UnifiedTestRepository,
     private readonly audit: AuditService,
     private readonly branches: BranchRepository,
@@ -104,19 +102,7 @@ export class UploadIntake {
 
   async upload(input: UploadParams, kind: TestKind): Promise<AnyUploadResult> {
     assertKindMatchesMime(kind, input.file.mimetype);
-    let params = input;
-    if (kind === 'image' && params.file.mimetype !== 'image/png') {
-      const png = await this.images.toPng(params.file.buffer);
-      params = {
-        ...params,
-        file: {
-          ...params.file,
-          buffer: png,
-          mimetype: 'image/png',
-          size: png.length,
-        },
-      };
-    }
+    const params = input;
     const result = await this.tracker.track(
       UPLOAD_KIND_CONFIG[kind].trackerSpanName,
       async () => {
@@ -533,17 +519,13 @@ export class UploadIntake {
   }
 }
 
-const IMAGE_UPLOAD_MIME_TYPES = new Set([
-  'image/png',
-  'image/jpeg',
-  'image/webp',
-]);
+const IMAGE_UPLOAD_MIME_TYPES = new Set(['image/png']);
 
 function assertKindMatchesMime(kind: TestKind, mimetype: string): void {
   if (kind === 'image') {
     if (!IMAGE_UPLOAD_MIME_TYPES.has(mimetype)) {
       throw new DomainError(
-        `MIME type "${mimetype}" does not match test kind "image" (PNG, JPEG or WebP required)`,
+        `MIME type "${mimetype}" does not match test kind "image" (PNG required)`,
         'BAD_REQUEST',
       );
     }

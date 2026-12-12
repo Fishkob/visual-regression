@@ -326,7 +326,7 @@
                   "file": {
                     "type": "string",
                     "format": "binary",
-                    "description": "File to upload (image or PDF)"
+                    "description": "File to upload (PNG image or PDF)"
                   },
                   "viewport": {
                     "type": "string",
@@ -415,7 +415,7 @@
             "apiKeyAuth": []
           }
         ],
-        "summary": "Upload a file (image or PDF) and compare with the baseline",
+        "summary": "Upload a file (PNG image or PDF) and compare with the baseline",
         "tags": [
           "Upload"
         ]

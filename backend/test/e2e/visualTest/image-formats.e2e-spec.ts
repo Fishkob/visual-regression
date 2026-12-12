@@ -44,15 +44,29 @@ describe('Image formats and size policy (e2e)', () => {
       .attach('file', buffer, { filename, contentType });
   }
 
-  it('accepts JPEG and WebP uploads by normalizing them to PNG', async () => {
-    await upload(await image('jpeg'), 'baseline.jpg', 'image/jpeg').expect(201);
+  it('accepts PNG uploads', async () => {
+    const uploaded = await upload(
+      await image('png'),
+      'baseline.png',
+      'image/png',
+    ).expect(201);
+    expect(uploaded.body.status).toBeDefined();
+  });
+
+  it('rejects JPEG and WebP uploads (PNG is the only image format)', async () => {
+    const jpeg = await upload(
+      await image('jpeg'),
+      'baseline.jpg',
+      'image/jpeg',
+    ).expect(400);
+    expect(jpeg.body.message).toMatch(/Invalid mime type: image\/jpeg/);
 
     const webp = await upload(
-      await image('webp', 8, 8),
+      await image('webp'),
       'candidate.webp',
       'image/webp',
-    ).expect(201);
-    expect(webp.body.status).toBeDefined();
+    ).expect(400);
+    expect(webp.body.message).toMatch(/Invalid mime type: image\/webp/);
   });
 
   it('stores the per-test size policy and exposes it in metadata', async () => {

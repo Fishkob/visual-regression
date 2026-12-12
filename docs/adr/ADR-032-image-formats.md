@@ -4,6 +4,9 @@
 
 Accepted — 2026-10-25. Amended 2026-12-12: the runtime image is Alpine/musl
 (sharp's musl prebuilds), not glibc.
+**Superseded in part by [ADR-085](./ADR-085-png-only-uploads.md): image uploads
+are PNG-only again. The per-test size policy (`FAIL`/`PAD`/`CROP`/`RESIZE`) and
+the `sharp` dependency for it stand.**
 
 ## Context
 

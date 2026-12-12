@@ -259,7 +259,7 @@ export const auditControllerExport = <ThrowOnError extends boolean = false>(opti
 });
 
 /**
- * Upload a file (image or PDF) and compare with the baseline
+ * Upload a file (PNG image or PDF) and compare with the baseline
  */
 export const uploadControllerUpload = <ThrowOnError extends boolean = false>(options: Options<UploadControllerUploadData, ThrowOnError>): RequestResult<UploadControllerUploadResponses, UploadControllerUploadErrors, ThrowOnError> => (options.client ?? client).post<UploadControllerUploadResponses, UploadControllerUploadErrors, ThrowOnError>({
     ...formDataBodySerializer,

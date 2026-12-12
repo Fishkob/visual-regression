@@ -6,7 +6,7 @@ export type UploadControllerUploadData = {
      */
     body: {
         /**
-         * File to upload (image or PDF)
+         * File to upload (PNG image or PDF)
          */
         file: Blob | File;
         viewport: string;
