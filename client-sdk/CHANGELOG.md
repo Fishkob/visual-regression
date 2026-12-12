@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.0.1](https://github.com/Fishkob/visual-regression/compare/vrt-client-v7.0.0...vrt-client-v7.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** clear the dependency-scan gate ([a71550e](https://github.com/Fishkob/visual-regression/commit/a71550e7ab237e3694cb5c70ef5c7c2118ff10fc))
+
 ## [7.0.0](https://github.com/Fishkob/visual-regression/compare/vrt-client-v6.0.1...vrt-client-v7.0.0) (2026-12-12)
 
 
