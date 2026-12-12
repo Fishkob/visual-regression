@@ -1,5 +1,16 @@
 # Changelog
 
+## [7.0.0](https://github.com/Fishkob/visual-regression/compare/vrt-client-v6.0.1...vrt-client-v7.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* **upload:** accept PNG images only
+
+### Features
+
+* **upload:** accept PNG images only ([a636ba6](https://github.com/Fishkob/visual-regression/commit/a636ba666a40d1d34b082a8d13a6d9b819a21d96))
+
 ## [6.0.1](https://github.com/Fishkob/visual-regression/compare/vrt-client-v5.0.0...vrt-client-v6.0.1) (2026-12-11)
 
 
