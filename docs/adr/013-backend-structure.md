@@ -3,6 +3,8 @@
 ## Status
 
 Accepted — 2026-05-23 (all original decisions).
+Amended 2026-12-12: entry point, `AppModule` ownership and the Dockerfile
+differences corrected against the code.
 
 ## History
 
@@ -132,13 +134,13 @@ The import lists themselves are the module files (`app.module.ts`,
 
 ### Context
 
-The backend has a single entry point, `main.ts`: it reads `NODE_MODE` and dispatches — `api` boots `AppModule` (NestJS HTTP app with controllers) via `NestFactory.create`, `worker` boots `WorkerModule` (`worker.module.ts` — no controllers, only queue polling and background job processing) via `NestFactory.createApplicationContext`. The worker process imports `IntakeWorkerModule` (for `ComparisonJobPoller` and `ComparisonJobProcessor`) instead of `IntakeApplicationModule` — keeping `UploadController`/`JobStatusController` and their `MulterModule` upload pipelines out of worker mode.
+The backend has a single entry point, `bootstrap.ts` (`main.ts` only calls `bootstrap()`): it reads `NODE_MODE` and dispatches — `api` boots `AppModule` (NestJS HTTP app with controllers) via `NestFactory.create`, `worker` boots `WorkerModule` (`worker.module.ts` — no controllers, only queue polling and background job processing) via `NestFactory.createApplicationContext`. The worker process imports `IntakeWorkerModule` (for `ComparisonJobPoller` and `ComparisonJobProcessor`) instead of `IntakeApplicationModule` — keeping `UploadController`/`JobStatusController` and their `MulterModule` upload pipelines out of worker mode.
 
 ### Decision
 
 The API and worker run as separate processes sharing the same codebase, database, and storage:
 
-- **`AppModule`** (`main.ts`) — HTTP API server. Imports the public domain modules, the internal capability modules, `CoreInfrastructureModule`, and `RateLimitModule`; the list itself is in `app.module.ts`.
+- **`AppModule`** (`app.module.ts`, wired by `bootstrap.ts`) — HTTP API server. Imports the public domain modules, the internal capability modules, `CoreInfrastructureModule`, and `RateLimitModule`; the list itself is in `app.module.ts`.
 - **`WorkerModule`** (`worker.module.ts`) — Background job consumer. Imports `CoreInfrastructureModule` and `IntakeWorkerModule`. No controllers, no HTTP stack. The `ComparisonJobPoller` runs as a polling loop processing `ComparisonJob` records from the database queue.
 
 Both processes share `PrismaModule`, `StorageModule`, and the remaining `CoreInfrastructureModule` modules. The worker receives `ComparisonEngineModule` transitively through `IntakeWorkerModule`.
@@ -155,7 +157,7 @@ Both processes share `PrismaModule`, `StorageModule`, and the remaining `CoreInf
 - Adding an endpoint-adjacent feature that also needs background processing must touch both modules (e.g., a new job type needs a handler in `IntakeWorkerModule` and an endpoint in `ReviewModule`).
 - Worker-specific providers live in `IntakeWorkerModule`, not in `IntakeApplicationModule`. This prevents the `ComparisonJobPoller` from starting in API mode. Adding a new worker concern means adding it to `IntakeWorkerModule` — not to `IntakeApplicationModule`.
 - `ComparisonEngineModule` is imported by `IntakeWorkerModule`, not by `WorkerModule` directly. The dependency is explicit at the worker-seam level.
-- There is one `nest-cli.json` and one build: both processes come out of the same `dist/src/main.js` and are selected at runtime by `NODE_MODE` (`docker-compose.yml` sets `NODE_MODE: worker` for the worker service; `backend/Dockerfile` and `backend/Dockerfile.worker` differ only in the health-server port).
+- There is one `nest-cli.json` and one build: both processes come out of the same `dist/src/main.js` and are selected at runtime by `NODE_MODE` (`docker-compose.yml` sets `NODE_MODE: worker` for the worker service). The two Dockerfiles differ in the final stage: the worker image omits the Prisma schema/migrations and `EXPOSE`, and its health check probes the worker's own health port.
 
 ---
 

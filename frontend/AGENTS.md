@@ -12,7 +12,7 @@
 ```
 src/
   components/          # Reusable components
-    ui/                # shadcn-style primitives (Badge/, Button/, etc.) with cva()
+    ui/                # shadcn-style primitives (badge/, button/, etc.) with cva()
     cards/, detail-panels/, pdf/, tables/
   composables/         # useProjects, useReviewSession, useTheme, etc.
   domains/             # Domain-driven modules
@@ -38,13 +38,13 @@ src/
 | Type          | Pattern                        | Example                      |
 | ------------- | ------------------------------ | ---------------------------- |
 | Components    | PascalCase `.vue`              | `InteractiveImageViewer.vue` |
-| UI primitives | PascalCase folder + `index.ts` | `ui/badge/Badge.vue`         |
+| UI primitives | kebab-case folder + `index.ts` | `ui/badge/Badge.vue`         |
 | Composables   | `use` prefix, camelCase `.ts`  | `useProjects.ts`             |
 | Views         | PascalCase `*View.vue`         | `ProjectDetailView.vue`      |
 | Domain model  | `*.model.ts`                   | `project.model.ts`           |
 | Domain mapper | `*.mapper.ts`                  | `project.mapper.ts`          |
 | Query keys    | `query-keys.ts`                | uses `as const` tuples       |
-| Tests         | `*.test.ts` (co-located)       | `DataTable.test.ts`          |
+| Tests         | `*.test.ts` (in `__tests__/`)  | `DataTable.test.ts`          |
 
 ## SDK Integration
 
@@ -63,7 +63,7 @@ src/
 ## Testing
 
 - Vitest + jsdom + `@vue/test-utils`
-- Tests in `src/__tests__/` (component/composable) or `src/domains/*/__tests__/` (mapper)
+- Tests in `src/__tests__/` (component/composable) or `src/domains/*/__tests__/` (domain logic and mappers)
 - Mock SDK via `vi.mock("@sdk", ...)`, router via `vi.mock("vue-router", ...)`
 - Use `data-testid` attributes for element queries
 - Theme quality suites run in Docker so local x86_64 and CI use one Linux amd64

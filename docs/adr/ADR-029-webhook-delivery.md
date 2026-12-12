@@ -3,6 +3,8 @@
 ## Status
 
 Accepted — 2026-10-25
+Amended 2026-12-12: delivery retention and the `job.failed` observer shipped
+(ADR-076).
 
 ## Context
 
@@ -87,13 +89,13 @@ Webhook delivery is an outbox with a worker-side dispatcher.
 
 ## Consequences
 
-- `WebhookDelivery` rows have no retention yet: delivery history grows with every
-  event, and no maintenance task prunes it (R15 shipped without one). A cleanup
-  task in the `MAINTENANCE_TASKS` sweep family is an open follow-up.
+- `WebhookDelivery` rows are pruned by `WebhookDeliveryCleanupTask` after
+  `WEBHOOK_DELIVERY_RETENTION_DAYS` (default 30, `0` is rejected).
 - Delivery is at-least-once and unordered; documentation must say so.
 - The dispatcher only runs with the worker, which is already a documented
   requirement for comparisons.
-- `job.failed` is intentionally not in v1; it lands with a queue observer seam
-  (same ADR, follow-up section) so the queue does not import the webhook module.
+- `job.failed` landed through the queue observer seam
+  (`JOB_FAILURE_OBSERVERS`, ADR-076), so the queue does not import the webhook
+  module.
 - Endpoint secrets are stored readable; protecting the database remains the
   deployment's responsibility, like the RustFS credentials.

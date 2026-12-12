@@ -21,7 +21,7 @@ npm install -g pnpm
 ./scripts/dev.sh reset
 ```
 
-This runs `delete` (clean slate) → `infra` (postgres + rustfs in Docker) → `local` (pnpm install, prisma generate, migrate dev, SDK generation).
+This runs `delete` (clean slate) → `infra` (postgres, rustfs and pdf-sidecar in Docker) → `local` (pnpm install, prisma generate, `migrate deploy`, SDK generation). Authoring a schema change uses `cd backend && pnpm run db:migrate`.
 
 ## Daily Workflow
 
@@ -289,4 +289,4 @@ Configuration is resolved in this order (later wins):
 | `frontend/.env.local.example` | —                       | git-tracked template     |
 | `frontend/.env.local`         | frontend runtime        | `dev.sh` (from template) |
 
-The backend `.env.local.example` documents every variable (DB, RustFS, CORS, rate limiting, OpenTelemetry); the frontend example only needs `VITE_API_BASE_URL`. The local example ships with `UPLOAD_RATE_LIMIT_PER_MINUTE=0`, because a full `./scripts/dev.sh seed` uploads hundreds of screenshots — the seeds also retry on `429`, so seeding works either way, just slower with the limit enabled.
+The backend `.env.local.example` documents every variable (DB, RustFS, CORS, rate limiting, OpenTelemetry); the frontend needs no API origin — it always calls `/api/v1` on its own origin, proxied by Vite in dev and by nginx in Docker. The local example ships with `UPLOAD_RATE_LIMIT_PER_MINUTE=0`, because a full `./scripts/dev.sh seed` uploads hundreds of screenshots — the seeds also retry on `429`, so seeding works either way, just slower with the limit enabled.

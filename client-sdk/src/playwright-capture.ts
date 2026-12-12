@@ -97,8 +97,42 @@ function kindOf(source: Uint8Array | Blob): CaptureKind {
     : 'image';
 }
 
-function mimeFor(kind: CaptureKind): string {
-  return kind === 'pdf' ? 'application/pdf' : 'image/png';
+// The upload route normalizes JPEG/WebP to PNG, but it rejects an image whose
+// declared MIME type does not match its bytes. A plain Buffer carries no type,
+// so sniff the format instead of stamping every image as PNG (a JPEG buffer
+// would otherwise be rejected as an invalid PNG signature).
+function sniffImageMime(bytes: Uint8Array): string {
+  const ascii = (start: number, end: number): string =>
+    String.fromCharCode(...bytes.slice(start, end));
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return 'image/png';
+  }
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8) {
+    return 'image/jpeg';
+  }
+  if (
+    bytes.length >= 12 &&
+    ascii(0, 4) === 'RIFF' &&
+    ascii(8, 12) === 'WEBP'
+  ) {
+    return 'image/webp';
+  }
+  return 'image/png';
+}
+
+function mimeFor(kind: CaptureKind, bytes?: Uint8Array): string {
+  if (kind === 'pdf') return 'application/pdf';
+  return bytes ? sniffImageMime(bytes) : 'image/png';
 }
 
 // The canonical name of a test is Playwright's title path (file, describes,
@@ -162,12 +196,18 @@ export function createVrt(options: VrtClientOptions): VrtClient {
         ? await source.screenshot({ fullPage: captureOptions.fullPage ?? true })
         : source;
       const kind = captureOptions.kind ?? kindOf(raw);
-      const file =
-        raw instanceof Blob
-          ? raw.type
-            ? raw
-            : new Blob([raw], { type: mimeFor(kind) })
-          : new Blob([new Uint8Array(raw)], { type: mimeFor(kind) });
+      let file: Blob;
+      if (raw instanceof Blob) {
+        file = raw.type
+          ? raw
+          : new Blob([raw], {
+              type: mimeFor(kind, new Uint8Array(await raw.arrayBuffer())),
+            });
+      } else {
+        file = new Blob([new Uint8Array(raw)], {
+          type: mimeFor(kind, raw),
+        });
+      }
       const config = await configPromise;
       const canonical = canonicalTestName(testInfo);
       const name = toTestName(testInfo);

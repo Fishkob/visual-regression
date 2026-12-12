@@ -5,6 +5,7 @@
 Accepted — 2026-08-05
 
 Amended 2026-11-07: the pending-vote and 4-eyes complication quoted in the Context no longer exists — [ADR-066](./ADR-066-remove-the-four-eyes-approval-gate.md) removed the approval quorum and the `ApprovalVote` table. A reject endpoint would be a thinner addition today than the Context describes; the decision not to have one stands.
+Amended 2026-12-12: the decision paragraph no longer references `ApprovalVote` or the 4-eyes invariant.
 
 ## Context
 
@@ -20,7 +21,7 @@ A pending comparison does not need an explicit reject action because the platfor
 - **Threshold auto-accept** — raising the baseline threshold retires pending comparisons at or below the new value via `ComparisonRetirementService.retirePendingComparisons` → `UnifiedComparisonsRepository.deletePendingByIds`.
 - **Deletion** — `DELETE /projects/:projectName/tests/:testName` (optionally variant-scoped) removes the comparison and its files.
 
-Approval and rejection would share the same retirement mechanics (`ComparisonRetirementService` owns the side effects — comparison deletion, candidate reclamation, job cancellation), but the retirement seam is no longer the whole job: since review governance landed ([ADR-039 (Review Assignment, Due Dates and 4-Eyes)](./ADR-039-review-assignment-four-eyes.md), [ADR-041 (Review Governance and Human-Only 4-Eyes)](./ADR-041-review-governance-human-4-eyes.md)) a reject would also have to decide what happens to the retired comparison's pending votes (the `ApprovalVote` rows are keyed on `comparisonId`), account for the reviewers it was assigned to, and stay inside the 4-eyes invariant (N > 1 rejects an API-key actor outright). That is review-state logic, not a thin addition over the retirement seam.
+Approval and rejection would share the same retirement mechanics (`ComparisonRetirementService` owns the side effects — comparison deletion, candidate reclamation, job cancellation), but the retirement seam is no longer the whole job: a reject would also have to decide what happens to the review comments that deliberately outlive the comparison ([ADR-064](./ADR-064-review-comments-cascade-with-their-test.md)), account for the reviewers it was assigned to, and record a decision reason. That is review-state logic, not a thin addition over the retirement seam.
 
 ## Consequences
 

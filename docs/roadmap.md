@@ -70,7 +70,7 @@ variant, and a variant that is known-unstable cannot be muted on its own.
 - **Audit trail retention** (2026-11-13). The one table the docs promised never to
   prune now has a window: `AUDIT_RETENTION_DAYS` (default 90, `0` keeps the trail
   forever) and `AuditRetentionTask` delete audit rows older than it under the same
-  advisory-lock cron as the other twelve sweeps, reporting
+  advisory-lock cron as the other maintenance sweeps, reporting
   `cleanup_audit_events_deleted`/`_last_run`. 90 rather than 30 because the trail
   is what names the deletion a restore has to scope to, so it must never be
   shorter than the backup window; a compliance deployment sets `0`. What did not

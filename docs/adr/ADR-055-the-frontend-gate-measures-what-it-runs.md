@@ -7,6 +7,7 @@ Accepted — 2026-11-01. Complements
 the backend gate per-layer and executable) by applying the same rule to the
 frontend, and partially supersedes
 [ADR-020](./020-testing-strategy.md) where it left the frontend gates unmeasured.
+Amended 2026-12-12: every route now has a gallery case; no opt-out remains.
 
 ## Context
 
@@ -93,8 +94,8 @@ and not a single focus assertion.
   hook, not a CI job that may not run.
 - Adding a page now has a decision attached: a gallery case (fixture + story +
   case entry) or an opt-out line with a reason. Both are reviewable.
-- Two routes remain out of the gallery on purpose (share, run detail); the
-  reason is in code, next to the routes it describes, not in this ADR.
+- No route is opted out today: every route has a gallery case (share and run
+  detail included). The opt-out list stays empty; an entry needs a reason.
 - `docs/testing.md` and `frontend/AGENTS.md` describe the gates that exist; when
   a gate moves, the document moves with it.
 - The quality suite is still one viewport, one browser and `en-US` only. That is

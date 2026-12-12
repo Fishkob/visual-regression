@@ -5,7 +5,7 @@ authentication guard (ADR-031); the UI mirrors it by hiding controls.
 
 | Action                                                 | ADMIN |       MEMBER       | VIEWER |
 | ------------------------------------------------------ | :---: | :----------------: | :----: |
-| Read projects, tests, runs, reports, trends, audit     |  yes  |        yes         |  yes   |
+| Read projects, tests, runs, reports, trends            |  yes  |        yes         |  yes   |
 | Upload captures                                        |  yes  |        yes         |   no   |
 | Approve comparisons / restore baselines                |  yes  |        yes         |   no   |
 | Change pixel default or per-variant threshold          |  yes  |         no         |   no   |
@@ -52,7 +52,8 @@ Notes:
   search, the caller's own assignments) are narrowed by the same scope — see
   [ADR-083](./adr/ADR-083-project-always-has-a-team.md).
 - **VIEWER** is read-only globally: every non-GET request returns `403`, with
-  the exception of `/auth/logout` and `/auth/change-password`.
+  the exception of the account-lifecycle routes on `/auth/*` (`logout`,
+  `change-password`, and managing the viewer's own sessions).
 - **Temporary password**: `mustChangePassword` blocks every route except
   `/auth/*` until the user changes it.
 - **One-time invites**: `GET /public/user-invites/:token` and
