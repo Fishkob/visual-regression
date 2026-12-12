@@ -171,13 +171,13 @@ The TypeScript client uploads what a test captures — a page, a buffer or a PDF
 with one call. There is no reporter and no attachment, so nothing is inferred
 from Playwright's artifact list and the bytes never pass through `test-results/`.
 
-The client is published to npm as `@fishkob/vrt` and versions independently of the platform. It speaks `/api/v1`, so any recent client works with any server on that API version. For an installation without registry access, pack the package where the registry is reachable and carry the tarball over — npm is the artifact store, the release page carries the notes ([ADR-073](adr/ADR-073-release-assets-and-immutable-releases.md)).
+The client is published to npm as `@fishkob/vrt` and versions independently of the platform. It speaks `/api/v1`; a 7.x client targets the PNG-only server and still works for PNG/PDF against a 6.x server. For an installation without registry access, pack the package where the registry is reachable and carry the tarball over — npm is the artifact store, the release page carries the notes ([ADR-073](adr/ADR-073-release-assets-and-immutable-releases.md)).
 
 ```bash
-npm i @fishkob/vrt@6
+npm i @fishkob/vrt@7
 
 # offline mirror: pack where the registry is reachable, install where it is not
-npm pack @fishkob/vrt@6            # produces fishkob-vrt-<version>.tgz
+npm pack @fishkob/vrt@7            # produces fishkob-vrt-<version>.tgz
 npm i ./fishkob-vrt-<version>.tgz
 ```
 

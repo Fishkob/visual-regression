@@ -20,18 +20,20 @@ The client is published to npm as `@fishkob/vrt` and has its own version line,
 independent of the platform release. Pin the major (or the exact version):
 
 ```bash
-npm i @fishkob/vrt@6   # or: pnpm add @fishkob/vrt@6
+npm i @fishkob/vrt@7   # or: pnpm add @fishkob/vrt@7
 ```
 
-It speaks `/api/v1`, so it works with any server that serves that API version —
-a client release names the client, not the server.
+It speaks `/api/v1`, and the client line is versioned independently of the
+platform. A 7.x client targets a 7.x server (PNG-only image uploads) and still
+works for PNG/PDF against a 6.x server; if you hand it a JPEG/WebP `Blob`, a 7.x
+server rejects the upload.
 
 For a setup without registry access, pack the package where the registry is
 reachable and carry the tarball over — npm is the artifact store, the release page
 carries the notes ([ADR-073](https://github.com/Fishkob/visual-regression/blob/main/docs/adr/ADR-073-release-assets-and-immutable-releases.md)):
 
 ```bash
-npm pack @fishkob/vrt@6    # produces fishkob-vrt-<version>.tgz
+npm pack @fishkob/vrt@7    # produces fishkob-vrt-<version>.tgz
 npm i ./fishkob-vrt-<version>.tgz
 ```
 

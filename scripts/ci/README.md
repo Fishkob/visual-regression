@@ -9,7 +9,8 @@ product documentation; the flow it wraps is described in
 
 ## Usage
 
-Pin a tag or SHA; the examples use the current platform release `v6.0.1`.
+Pin a tag or SHA; the examples use `v7.0.0` — replace it with the release you are
+deploying (or a commit SHA, which the docs prefer).
 
 ```yaml
 name: Visual regression
@@ -24,7 +25,7 @@ jobs:
       - name: Capture login
         run: ./scripts/capture-login.sh # writes artifacts/login.png
 
-      - uses: Fishkob/visual-regression@v6.0.1
+      - uses: Fishkob/visual-regression@v7.0.0
         with:
           api-url: https://vrt.example.com
           api-key: ${{ secrets.VRT_API_KEY }}
@@ -97,7 +98,7 @@ the run instead of on a single comparison. `commit`, `commit-message` and `ci-ur
 are only sent when a run key is set.
 
 ```yaml
-- uses: Fishkob/visual-regression@v6.0.1
+- uses: Fishkob/visual-regression@v7.0.0
   with:
     api-url: https://vrt.example.com
     api-key: ${{ secrets.VRT_API_KEY }}
@@ -192,7 +193,7 @@ key: set `run-key` or a top-level `runKey` in the manifest.
 ```
 
 ```yaml
-- uses: Fishkob/visual-regression@v6.0.1
+- uses: Fishkob/visual-regression@v7.0.0
   with:
     api-url: https://vrt.example.com
     api-key: ${{ secrets.VRT_API_KEY }}

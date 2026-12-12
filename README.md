@@ -119,7 +119,7 @@ the test. It is on npm as `@fishkob/vrt` and has its own version line — it spe
 ([client SDK](client-sdk/README.md#playwright-captures)):
 
 ```bash
-npm i @fishkob/vrt@6
+npm i @fishkob/vrt@7
 ```
 
 ```ts
