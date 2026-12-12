@@ -19,7 +19,8 @@ to npm` step in
 and by `scripts/check-client-sdk-package.sh`, which packs the package and
 imports every subpath.
 
-Amended 2026-12-12: provenance is on; the repository is public (ADR-072).
+Amended 2026-12-12: provenance is on; the repository is public (ADR-072). The
+docs pin the major or an exact version, and decision 2 now says so.
 
 ## Context
 
@@ -59,10 +60,10 @@ client are not in conflict; they never were.
 1. **`@fishkob/vrt` is published to the public npm registry** by the release
    workflow, and the version in the tarball is the release tag — the same rule
    ADR-056 applied to the release asset.
-2. **Consumers pin the exact version** their server runs. The docs show
-   `npm i @fishkob/vrt@6.0.1`, never a range; the repository's `.npmrc` keeps
-   `save-exact=true` for its own installs. npm allows ranges; the docs do not
-   ask for them.
+2. **Consumers pin a version.** The docs show the major
+   (`npm i @fishkob/vrt@7`), or an exact version when the deployment needs it;
+   the repository's `.npmrc` keeps `save-exact=true` for its own installs. npm
+   allows ranges; the docs do not ask for one.
 3. **The release tarball stays as an offline mirror.** A deployment without
    registry access installs the same bytes from the release asset. It stops
    being the documented default install.

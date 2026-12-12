@@ -3,3 +3,8 @@
 # Entries here are excluded from the CI dependency-scan gate. Every entry must
 # carry a concrete justification. This allowlist keeps the gate strict (fail on
 # critical+high) while documenting accepted risk.
+
+[[IgnoredVulns]]
+id = "GHSA-mp7h-j8pr-w35w"
+ignoreUntil = 2027-03-01
+reason = "OSV's range is open-ended from 7.0.0 with no fixed event, so every 11.x release (including the latest 11.4.29 and 12.0.0-alpha.5) is flagged; upgrading cannot clear it. The frontend calls neither mergeLocaleMessage/setLocaleMessage nor the date/number merge APIs, and its only locales are the static en/de catalogs, so the vulnerable locale argument is not attacker-controlled. Remove when the advisory data is corrected or a fixed release exists."

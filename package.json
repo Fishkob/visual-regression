@@ -96,6 +96,12 @@
     ],
     "**/*.{ts,tsx,js,json,vue,md}": "prettier --write"
   },
+  "pnpm": {
+    "overrides": {
+      "effect": "3.22.1",
+      "cross-spawn": "7.1.1"
+    }
+  },
   "devDependencies": {
     "@hey-api/openapi-ts": "^0.99.0",
     "concurrently": "^10.1.0",
