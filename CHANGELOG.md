@@ -7,6 +7,13 @@
 > resolve, and the repository starts at `v1.0.0`. Treat every tag below as
 > immutable history — it is never moved, and a released version is never reused.
 
+## [7.0.2](https://github.com/Fishkob/visual-regression/compare/v7.0.1...v7.0.2) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **release:** prepare 7.0.2 ([#149](https://github.com/Fishkob/visual-regression/issues/149)) ([0631e5e](https://github.com/Fishkob/visual-regression/commit/0631e5edb6f4fcb36644b46aeda2e07f04b24706))
+
 ## [7.0.1](https://github.com/Fishkob/visual-regression/compare/v7.0.0...v7.0.1) (2026-12-12)
 
 
