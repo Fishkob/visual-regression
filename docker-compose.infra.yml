@@ -51,7 +51,7 @@ services:
       start_period: 40s
 
   volume-permission-helper:
-    image: alpine:3.24.4
+    image: alpine:3.25.0
     volumes:
       - rustfsdata:/data
       - rustfslogs:/logs
