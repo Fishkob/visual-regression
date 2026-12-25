@@ -54,11 +54,11 @@ jobs:
       # from the /language:<language> category default setup uploaded, but the
       # identity of an alert is its rule plus the code location, not the
       # category — the six alerts default setup raised carried over unchanged.
-      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
 
-      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
   # The one compiled language here. build-mode: manual means this job owns the
   # build, which is the only way to put a JDK 25 in front of the pom's
@@ -85,7 +85,7 @@ jobs:
           java-version: "25"
           cache: maven
 
-      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: java-kotlin
           build-mode: manual
@@ -96,4 +96,4 @@ jobs:
         working-directory: pdf-sidecar
         run: mvn -B -DskipTests compile
 
-      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
